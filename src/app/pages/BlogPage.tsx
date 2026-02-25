@@ -71,17 +71,17 @@ export function BlogPage() {
     return (
         <div className="overflow-hidden bg-background min-h-screen">
             {/* Header */}
-            <section className="relative pt-32 pb-24 lg:pb-32 px-6 lg:px-12 bg-gradient-to-b from-background to-card">
+            <section className="relative pt-32 pb-16 lg:pb-32 px-6 lg:px-12 bg-gradient-to-b from-background via-card to-background">
                 <div className="max-w-7xl mx-auto text-center">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
                     >
-                        <h1 className="text-foreground mb-6">
+                        <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-foreground mb-6 leading-tight">
                             Latest Insights
                         </h1>
-                        <p className="text-muted-foreground text-xl max-w-2xl mx-auto">
+                        <p className="text-muted-foreground text-lg sm:text-xl max-w-2xl mx-auto">
                             Discover the latest trends, strategies, and technical deep dives from our engineering team.
                         </p>
                     </motion.div>
@@ -89,7 +89,7 @@ export function BlogPage() {
             </section>
 
             {/* Blog Grid */}
-            <section className="py-24 lg:py-32 px-6 lg:px-12">
+            <section className="py-16 lg:py-32 px-6 lg:px-12">
                 <div className="max-w-7xl mx-auto">
                     {/* Simplified Error Display */}
                     {error && (
@@ -106,7 +106,7 @@ export function BlogPage() {
                         </div>
                     ) : (
                         <>
-                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
                                 {visiblePosts.map((post, index) => {
                                     const excerpt = generateExcerpt(post.description);
                                     const formattedDate = post.publishedate
@@ -123,7 +123,7 @@ export function BlogPage() {
                                             transition={{ duration: 0.4 }}
                                         >
                                             <Link to={`/blogs/${post.slug}`} className="group block h-full">
-                                                <article className="bg-card border border-border rounded-xl overflow-hidden h-full hover:border-primary/50 hover:shadow-lg transition-all duration-300 flex flex-col relative">
+                                                <article className="bg-card border border-border rounded-xl overflow-hidden h-full hover:border-primary/50 hover:shadow-2xl transition-all duration-300 flex flex-col relative group">
                                                     {/* Image */}
                                                     <div className="aspect-video relative overflow-hidden bg-muted">
                                                         {post.coverimage ? (
@@ -142,26 +142,26 @@ export function BlogPage() {
 
                                                     {/* Content */}
                                                     <div className="p-6 flex-1 flex flex-col relative z-10 bg-card">
-                                                        <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
+                                                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground mb-4">
                                                             <span className="flex items-center gap-1">
-                                                                <Calendar size={14} />
+                                                                <Calendar size={12} />
                                                                 {formattedDate}
                                                             </span>
                                                             <span className="flex items-center gap-1">
-                                                                <User size={14} />
+                                                                <User size={12} />
                                                                 Ragnild Team
                                                             </span>
                                                         </div>
 
-                                                        <h3 className="text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                                                        <h3 className="text-lg sm:text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2 leading-snug">
                                                             {post.title}
                                                         </h3>
 
-                                                        <p className="text-muted-foreground mb-4 line-clamp-3 flex-1 leading-relaxed">
+                                                        <p className="text-muted-foreground text-sm mb-4 line-clamp-3 flex-1 leading-relaxed">
                                                             {excerpt}
                                                         </p>
 
-                                                        <div className="mt-auto pt-4 border-t border-border flex items-center text-primary font-medium text-sm group-hover:translate-x-1 transition-transform">
+                                                        <div className="mt-auto pt-4 border-t border-border flex items-center text-primary font-bold text-xs uppercase tracking-wider group-hover:translate-x-1 transition-transform">
                                                             Read Article →
                                                         </div>
                                                     </div>
@@ -177,7 +177,7 @@ export function BlogPage() {
                                 <div className="mt-16 text-center">
                                     <button
                                         onClick={loadMore}
-                                        className="px-8 py-3 bg-card border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-all duration-300"
+                                        className="px-8 py-3 bg-primary text-white rounded-lg hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 font-bold"
                                     >
                                         Load More Articles
                                     </button>

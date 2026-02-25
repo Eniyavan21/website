@@ -18,7 +18,10 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => {
+    if (path === '/') return location.pathname === '/';
+    return location.pathname.startsWith(path);
+  };
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -97,8 +100,8 @@ export function Navbar() {
                     to={link.path}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={`py-2 px-4 rounded-lg transition-colors ${isActive(link.path)
-                        ? 'bg-primary/10 text-primary font-medium'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                      ? 'bg-primary/10 text-primary font-medium'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
                       }`}
                   >
                     {link.name}

@@ -1,6 +1,6 @@
-# TalentFlow – Website
+# Ragnild – Website
 
-The **TalentFlow website** is the public-facing marketing and information site for TalentFlow. It showcases the company's services, the AstraFin product, an about page, and a blog powered by Sanity CMS.
+The **Ragnild website** is the public-facing marketing and information site for Ragnild. It showcases the company's services, the AstraFin product, an about page, and a blog powered by Sanity CMS.
 
 ---
 
